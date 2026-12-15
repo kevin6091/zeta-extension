@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "플롯 QA 노트 · 제타 웹",
+  "version": "1.2.0",
+  "minimum_chrome_version": "116",
+  "description": "테스트 플레이의 기대 결과, 판정, 실제 응답 근거를 한곳에 모읍니다.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://zeta-ai.io/*"
+  ],
+  "action": {
+    "default_title": "플롯 QA 노트",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/*"
+      ],
+      "js": [
+        "selection.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/v2/*"
+      ],
+      "js": [
+        "selection.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ]
+}
